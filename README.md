@@ -136,6 +136,42 @@ npm run dev
 
 - Admin Console: `http://localhost:5173/`
 
+### 5. Useful Commands
+
+| Scope | Command | Purpose |
+| :--- | :--- | :--- |
+| **Backend** | `.\mvnw.cmd clean test-compile` | Clean compile & verify backend sources |
+| **Backend** | `.\mvnw.cmd clean spring-boot:run` | Run Spring Boot API on port `8080` |
+| **Frontend** | `npm run dev` | Start Vite dev server on port `5173` |
+| **Frontend** | `npm run build` | Production build to `frontend/dist/` |
+| **Frontend** | `npm run lint` | Run `oxlint` checks |
+| **Frontend** | `npm run preview` | Preview built production bundle |
+
+---
+
+## Environment Variables
+
+| Variable | Default | Where Used |
+| :--- | :--- | :--- |
+| `DB_URL` | `jdbc:postgresql://localhost:5432/pg_admin` | Backend (`application.yml`) |
+| `DB_USERNAME` | `postgres` | Backend (`application.yml`) |
+| `DB_PASSWORD` | `admin@1122` | Backend (`application.yml`) |
+| `SERVER_PORT` | `8080` | Backend (`application.yml`) |
+| `JWT_SECRET` | Built-in Base64 256-bit dev key | Backend (`application.yml`) |
+| `JWT_EXPIRATION_MS` | `86400000` (24 hours) | Backend (`application.yml`) |
+| `VITE_API_URL` | `http://localhost:8080/api/v1` | Frontend (`frontend/.env.local`) |
+
+---
+
+## Troubleshooting
+
+- **`database "pg_admin" does not exist`**: Run `CREATE DATABASE pg_admin;` in PostgreSQL before starting the backend (Hibernate creates tables, not the database itself).
+- **`password authentication failed for user "postgres"`**: Copy `.env.example` to `.env` and set your local `DB_USERNAME` and `DB_PASSWORD`.
+- **SQL / constraint errors on startup**: Do not run `02_DATABASE_SCHEMA.sql` manually; drop and recreate an empty `pg_admin` database and let Hibernate + `DataSeeder` initialize the schema.
+- **Frontend fails on `npm run dev`**: Verify `node -v` is `20.19+` or `22.12+` (required by Vite 8) and run `npm install` in `frontend/`.
+- **`./mvnw: Permission denied` on macOS/Linux**: Run `chmod +x backend/mvnw`.
+- **Login shows `Network Error`**: Ensure the backend is running on `http://localhost:8080` and frontend is served from `http://localhost:5173` (CORS is configured for `localhost:5173`, `127.0.0.1:5173`, and `localhost:3000`).
+
 ---
 
 ## Demo Credentials & Seeded Data
