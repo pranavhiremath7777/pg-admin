@@ -1,0 +1,27 @@
+# Compiled & build outputs
+backend/target/
+**/target/
+frontend/dist/
+frontend/dist-ssr/
+
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Environment & local overrides
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+backend/src/main/resources/application-local.yml
+*.local
+
+# Logs & OS/IDE files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/settings.json

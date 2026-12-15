@@ -70,9 +70,9 @@ pg-admin/
 
 ## Prerequisites
 
-- **Java 17** (JDK 17+)
-- **Node.js 18+** & **npm**
-- **PostgreSQL** running locally on port `5432`
+- **Java 17+** (JDK 17 or newer, with `JAVA_HOME` configured)
+- **Node.js 20.19+ or 22.12+** & **npm** (required by Vite 8)
+- **PostgreSQL 14+** running locally on port `5432`
 
 ---
 
@@ -80,36 +80,53 @@ pg-admin/
 
 ### 1. Database Setup
 
-Create the PostgreSQL database (Hibernate is configured with `ddl-auto: update` in `backend/src/main/resources/application.yml`, and `DataSeeder` seeds initial data on startup):
+Create an empty PostgreSQL database named `pg_admin`:
 
 ```sql
 CREATE DATABASE pg_admin;
 ```
 
-Update `backend/src/main/resources/application.yml` (or pass `DB_URL`) if your PostgreSQL host, database name, or credentials differ from the default `jdbc:postgresql://localhost:5432/pg_admin`.
+> **Important:** Do **not** run `02_DATABASE_SCHEMA.sql` manually. Spring Boot is configured with `spring.jpa.hibernate.ddl-auto=update`, and `DataSeeder` automatically creates all tables and seeds demo data on startup.
 
-### 2. Run the Backend
+### 2. Configure PostgreSQL Credentials (`.env`)
 
-From the `backend/` directory:
+Copy `.env.example` to `.env` in the project root (or inside `backend/`) and update `DB_USERNAME` and `DB_PASSWORD` to match your local PostgreSQL credentials:
+
+**Windows (PowerShell):**
+```powershell
+Copy-Item .env.example .env
+```
+
+**macOS / Linux:**
+```bash
+cp .env.example .env
+```
+
+*(Default values if `.env` is omitted: `DB_URL=jdbc:postgresql://localhost:5432/pg_admin`, `DB_USERNAME=postgres`, `DB_PASSWORD=admin@1122`.)*
+
+### 3. Run the Backend
+
+From the `backend/` directory (first run requires internet access for Maven Wrapper to download Maven):
 
 **Windows (PowerShell):**
 ```powershell
 cd backend
-.\mvnw.cmd spring-boot:run
+.\mvnw.cmd clean spring-boot:run
 ```
 
 **macOS / Linux:**
 ```bash
 cd backend
-./mvnw spring-boot:run
+chmod +x mvnw
+./mvnw clean spring-boot:run
 ```
 
 - Backend API: `http://localhost:8080`
 - Swagger UI: `http://localhost:8080/swagger-ui.html`
 
-### 3. Run the Frontend
+### 4. Run the Frontend
 
-From the `frontend/` directory:
+Open a second terminal in the `frontend/` directory:
 
 ```bash
 cd frontend
